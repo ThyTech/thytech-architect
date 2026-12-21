@@ -21,7 +21,8 @@ Use when the user wants to improve, refresh, or fix a page/modal/component's app
 2. **Clarify Visual Direction (If Needed)**:
    If the user says "kurang suka tampilannya" without specifying what feels off, ask 1 concise `ask_question` (e.g., layout terlalu padat, kontras Light/Dark, animasi/transisi, atau hierarki visual).
 
-3. **Polish Using Existing Tokens Only**:
+3. **Polish Target Scope Only (Using Existing Tokens)**:
+   - **Scope Lock**: Only refine the specific page/modal/component requested by the user. **Do NOT** alter global theme tokens, shared base component defaults, or unrelated screens unless explicitly asked.
    - **Colors**: Strictly use existing theme/color tokens; ensure sharp Light & Dark contrast.
    - **Spacing & Responsiveness**: Use existing size constants; prevent overflow on small screens and respect safe areas/bottom bars.
    - **Motion**: Use existing animation/transition/haptic helpers smoothly without jank.

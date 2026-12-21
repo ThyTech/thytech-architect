@@ -26,8 +26,11 @@ Use when adding or updating a feature, page, modal, or component in an existing 
    - Components/Helpers -> reuse or extend existing base widgets/components/helpers; never duplicate.
    - i18n/L10n -> register all new keys in every active locale file (preserving A-Z order if used).
 
-3. **Implement Surgically**:
-   Match existing folder structure, state management, and error-handling patterns. Keep components small and single-purpose.
+3. **Implement Surgically (Preserve Existing Artifacts & Modularity)**:
+   - Place new files in the project's exact modular/MVC structure (e.g., Controller, Model, View, Service, Helper, Component in their respective folders).
+   - **Do NOT alter, rename, or replace unrelated existing pages, components, comments, or template packages.** If extending a shared component/helper, keep it 100% backward-compatible.
+   - **If asked to install/replace a template package** (e.g., via `composer install`/`require`, `npm install`, `flutter pub add`), use the native package manager CLI, never hand-edit lockfiles, and migrate affected imports/configs cleanly without leaving orphaned files.
+   - If requirements are ambiguous and could change existing behavior, ask first before editing.
 
 4. **Verify**:
    Run native analyzer/typechecker/linter/tests and any project audit script. Report reused primitives and exact check results.

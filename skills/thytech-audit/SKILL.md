@@ -24,5 +24,6 @@ Use to audit and clean up a file, feature, or repository.
    - [ ] **AI Slop**: Remove `TODO`/placeholder comments, unused imports, dead variables/files, and unnecessary wrapper bloat.
    - [ ] **Safety & Edge Cases**: No swallowed exceptions, no memory leaks, proper Light/Dark reactivity.
 
-3. **Fix & Verify**:
-   Apply clean surgical fixes, then run native analyzer/typechecker/linter/tests + project audit script until 100% clean.
+3. **Fix & Verify (Respect Scope & Safety)**:
+   - Stay strictly within the requested file/folder/scope. Never silently rewrite unrelated modules or delete code that may be referenced dynamically/externally without verifying first; for large cross-module cleanups, report findings before deleting/replacing existing artifacts.
+   - Apply clean surgical fixes, then run native analyzer/typechecker/linter/tests + project audit script until 100% clean.
