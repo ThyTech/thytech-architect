@@ -28,3 +28,6 @@ Applies globally across ALL repositories, platforms, and frameworks.
    - Strictly obey workspace `AGENTS.md`, `GEMINI.md`, and `.agents/skills/` without asking the user to repeat them.
    - No AI slop: no placeholder/truncated code, no dead/unused code, no speculative over-engineering, no swallowed errors, and no unverified claims.
    - Read targeted line ranges, make surgical edits, and verify with the project's native analyzer/linter/tests before finishing.
+
+8. **Database & Migration Safety**
+   - NEVER modify already-applied migration files or run destructive database commands (`migrate:fresh`, `db:wipe`, `DROP TABLE`, `TRUNCATE`) without explicit user confirmation. Always create a new additive migration instead.

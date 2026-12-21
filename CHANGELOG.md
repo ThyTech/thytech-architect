@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to `thytech-architect` will be documented in this file.
+
+## [1.0.1] - 2026-12-21
+
+### Added
+- `rules/AGENTS.md`: Strict Scope Lock & Artifact Preservation, Modular & Idiomatic Architecture (MVC/HMVC & feature-first), Dependency & Package Discipline (`composer`, `npm`, `flutter pub`, etc.), and Database & Migration Safety.
+- `skills/thytech-new-app`, `thytech-feature`, `thytech-ui-polish`, `thytech-audit`: Scope-lock and modular placement guardrails.
+- `CHANGELOG.md` for release tracking.
+
+### Fixed
+- `install.sh`: Forward all CLI flags (`--status`, `--project`, `--uninstall-global`, etc.) directly to `install.py`.
+
+## [1.0.0] - 2026-12-21
+
+### Added
+- Initial release of `thytech-architect` plugin (`plugin.json`, `rules/AGENTS.md`, and 6 `/thytech-*` skills).
+- Universal 1-command codebase inventory scanner (`scan_inventory.py`) with monorepo detection.
+- Cross-platform installer (`install.py`, `install.sh`) with `--global`, `--project`, `--status`, and `--uninstall-global`.
+- Unit tests (`tests/test_thytech_architect.py`) and GitHub Actions CI (`.github/workflows/ci.yml`).
