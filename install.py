@@ -5,12 +5,14 @@ ThyTech Architect Installer (macOS, Linux, Windows).
 Usage:
   python3 install.py --global            # Install globally for ALL projects (~/.gemini/config/plugins/thytech-architect)
   python3 install.py --project .         # Install into a specific project (.agents/plugins/thytech-architect)
+  python3 install.py --status            # Check global and current project installation status
   python3 install.py --uninstall-global  # Remove global installation
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import shutil
 import sys
@@ -39,16 +41,46 @@ def copy_package(src_root: Path, dest_root: Path) -> None:
         scanner.chmod(scanner.stat().st_mode | 0o755)
 
 
+def read_plugin_version(plugin_dir: Path) -> str:
+    manifest = plugin_dir / "plugin.json"
+    if not manifest.exists():
+        return "unknown"
+    try:
+        data = json.loads(manifest.read_text(encoding="utf-8", errors="ignore"))
+        return str(data.get("version") or "unknown")
+    except Exception:
+        return "unknown"
+
+
+def print_status(global_dest: Path, cwd: Path) -> int:
+    project_dest = cwd / ".agents" / "plugins" / PACKAGE_NAME
+    targets = [
+        ("Global", global_dest),
+        ("Project", project_dest),
+    ]
+    for label, path in targets:
+        if path.exists():
+            version = read_plugin_version(path)
+            print(f"{label}: installed (v{version}) -> {path}")
+        else:
+            print(f"{label}: not installed ({path})")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Install ThyTech Architect plugin for Antigravity.")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--global", dest="is_global", action="store_true", help="Install globally for all projects (default)")
     group.add_argument("--project", type=str, help="Install into a specific project directory (.agents/plugins/thytech-architect)")
+    group.add_argument("--status", action="store_true", help="Check global and current project installation status")
     group.add_argument("--uninstall-global", action="store_true", help="Uninstall global ThyTech Architect plugin")
     args = parser.parse_args()
 
     src_root = Path(__file__).resolve().parent
     global_dest = Path.home() / ".gemini" / "config" / "plugins" / PACKAGE_NAME
+
+    if args.status:
+        return print_status(global_dest, Path.cwd())
 
     if args.uninstall_global:
         if global_dest.exists():

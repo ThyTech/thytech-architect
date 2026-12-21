@@ -95,6 +95,11 @@ def detect_stacks(root: Path) -> list[str]:
         stacks.append("Swift/iOS")
     if (root / "build.gradle").exists() or (root / "build.gradle.kts").exists():
         stacks.append("Kotlin/Android")
+    if any(
+        (root / marker).exists()
+        for marker in ("pnpm-workspace.yaml", "turbo.json", "nx.json", "lerna.json", "melos.yaml")
+    ):
+        stacks.append("Monorepo")
     return stacks or ["Generic"]
 
 

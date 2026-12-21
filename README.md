@@ -16,10 +16,12 @@
 Cocok untuk pemakaian pribadi di laptop/PC Anda:
 
 ```bash
-git clone https://github.com/<username>/thytech-architect.git
+git clone https://github.com/ThyTech/thytech-architect.git
 cd thytech-architect
 python3 install.py --global
 ```
+
+> **Catatan Git:** Repositori ini menggunakan format objek `sha256`. Pastikan Git Anda versi `2.42+` (atau gunakan `git --version` untuk mengecek).
 
 _(Di Windows: gunakan `python install.py --global`)_
 
@@ -49,9 +51,10 @@ git pull
 python3 install.py --global
 ```
 
-### Opsi 4 — Uninstall Global
+### Opsi 4 — Cek Status & Uninstall Global
 
 ```bash
+python3 install.py --status
 python3 install.py --uninstall-global
 ```
 
@@ -167,11 +170,10 @@ python3 ~/.gemini/config/plugins/thytech-architect/skills/thytech-architect/scri
 
 ```bash
 cd thytech-architect
-git init
+git init --object-format=sha256 -b main
 git add .
 git commit -m "feat: initial release of thytech-architect"
-git branch -M main
-git remote add origin https://github.com/<username>/thytech-architect.git
+git remote add origin https://github.com/ThyTech/thytech-architect.git
 git push -u origin main
 ```
 
