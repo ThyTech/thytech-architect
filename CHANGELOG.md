@@ -2,6 +2,13 @@
 
 All notable changes to `thytech-architect` will be documented in this file.
 
+## [1.0.2] - 2026-12-24
+
+### Added
+- `rules/AGENTS.md` rule 9 "UI Consistency: One Style, Both Themes": Light/Dark parity check, one global section-gap token on one side only, shared hairline token for dividers/borders (no light-grey line colors in Light theme), opaque variant for floating glass overlays, color never the only signal, CSPRNG for secret generators.
+- `thytech-ui-polish`: section gap, hairline and glass rules; verify step checks Light AND Dark.
+- `thytech-audit`: Light/Dark parity and secret-generator checklist items.
+
 ## [1.0.1] - 2026-12-21
 
 ### Added

@@ -27,6 +27,9 @@ Use when the user wants to improve, refresh, or fix a page/modal/component's app
    - **Spacing & Responsiveness**: Use existing size constants; prevent overflow on small screens and respect safe areas/bottom bars.
    - **Motion**: Use existing animation/transition/haptic helpers smoothly without jank.
    - **Components**: Keep reusing existing buttons, cards, dialogs, and typography.
+   - **Section Gap**: One global token for the gap between sibling cards/sections, set on one side only; related controls stay grouped with the smaller in-group step.
+   - **Hairlines**: Dividers/thin borders use one shared hairline token (ink color at ~12% alpha in each theme). Never a light surface grey as line color in Light theme.
+   - **Glass**: Same translucent style in both themes; sticky/floating overlays get a near-opaque variant (blur may be off).
 
 4. **Verify**:
-   Run native analyzer/linter + any UI/quality audit scripts in the repo.
+   Run native analyzer/linter + any UI/quality audit scripts in the repo, then check the changed screen in Light AND Dark: every divider/border visible, spacing between cards identical.

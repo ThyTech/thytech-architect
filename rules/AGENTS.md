@@ -31,3 +31,11 @@ Applies globally across ALL repositories, platforms, and frameworks.
 
 8. **Database & Migration Safety**
    - NEVER modify already-applied migration files or run destructive database commands (`migrate:fresh`, `db:wipe`, `DROP TABLE`, `TRUNCATE`) without explicit user confirmation. Always create a new additive migration instead.
+
+9. **UI Consistency: One Style, Both Themes (All Frameworks)**
+   - **Light & Dark parity:** Every UI change uses ONE style for both themes; only contrast adapts. Verify every changed screen in Light AND Dark (device/emulator/browser) before finishing.
+   - **One global section gap:** Spacing between sibling cards/sections comes from ONE project token (e.g. `sectionGap`, `--space-section`, `gap-6`), applied on ONE side only (bottom margin OR a spacer between, never both). Items that belong together (input → its helper/generator → its meter) use the smaller in-group step.
+   - **Visible hairlines:** Dividers and thin borders use ONE shared hairline token derived from the ink color at low alpha (dark: white ~12%, light: near-black ~12%). Never use a light surface grey (e.g. slate-100/200, gray-100/200) as a line color in the light theme: it vanishes on white/glass cards.
+   - **Glass & overlays:** Translucent/blurred surfaces keep the same translucency in both themes. Floating or sticky overlays over scrolling content need a near-opaque variant, because blur can be disabled (power saving, low-end devices, reduced transparency).
+   - **Color is never the only signal:** Status colors (strength, errors, badges) always pair with a text label.
+   - **Secrets:** Password/token generators use the platform CSPRNG (`Random.secure()`, `crypto.getRandomValues`, `secrets`, `random_bytes`), never a plain PRNG or a fixed pattern; prefer readable passphrases when users must read or type them.

@@ -22,6 +22,8 @@ Use to audit and clean up a file, feature, or repository.
    - [ ] **Hardcoded Tokens**: Replace raw hex/framework colors, magic pixel numbers, and hardcoded UI strings with project tokens & i18n.
    - [ ] **Duplication**: Extract repeated UI blocks or helper logic into existing/shared helpers.
    - [ ] **AI Slop**: Remove `TODO`/placeholder comments, unused imports, dead variables/files, and unnecessary wrapper bloat.
+   - [ ] **Light/Dark Parity**: Same style in both themes; dividers/borders use one hairline token, never `isDark ? white@low-alpha : light-grey-surface` (line disappears in Light theme); one global section-gap token, applied on one side only.
+   - [ ] **Secrets**: Password/token generators use the CSPRNG, no fixed patterns.
    - [ ] **Safety & Edge Cases**: No swallowed exceptions, no memory leaks, proper Light/Dark reactivity.
 
 3. **Fix & Verify (Respect Scope & Safety)**:

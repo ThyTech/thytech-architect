@@ -66,6 +66,7 @@ Selain slash command, file `rules/AGENTS.md` di dalam package ini otomatis aktif
 
 - AI dilarang mengarang warna hex, ukuran pixel, komponen, atau helper baru jika sudah ada di proyek.
 - AI otomatis memindai codebase dan mematuhi `AGENTS.md`, `GEMINI.md`, serta `.agents/skills/` proyek lokal tanpa Anda harus mengulang instruksi.
+- Satu gaya untuk tema Terang & Gelap: jarak antarkartu memakai satu token global, garis pemisah/tepi memakai satu token hairline yang terlihat di kedua tema, dan setiap perubahan UI dicek di Terang **dan** Gelap.
 
 ---
 
