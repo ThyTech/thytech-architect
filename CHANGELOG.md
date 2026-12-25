@@ -2,6 +2,13 @@
 
 All notable changes to `thytech-architect` will be documented in this file.
 
+## [1.0.3] - 2026-12-25
+
+### Added
+- `rules/AGENTS.md` rule 9: shared layout component for sibling screens (same primary-control size/position and the same secondary-action component), tight control groups (no flexible spacer inside; conditional hints collapse to zero, one-side gap, animated size), and responsive fixed screens without scroll (shrink secondary content first, primary group last; test smallest height and tablet).
+- `thytech-ui-polish`: Shared Layout and Tight Groups steps; verify sibling screens at the smallest height and on a tablet, with and without conditional hints.
+- `thytech-audit`: Shared Layout & Tight Groups checklist item.
+
 ## [1.0.2] - 2026-12-24
 
 ### Added

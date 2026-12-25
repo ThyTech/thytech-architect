@@ -24,6 +24,7 @@ Use to audit and clean up a file, feature, or repository.
    - [ ] **AI Slop**: Remove `TODO`/placeholder comments, unused imports, dead variables/files, and unnecessary wrapper bloat.
    - [ ] **Light/Dark Parity**: Same style in both themes; dividers/borders use one hairline token, never `isDark ? white@low-alpha : light-grey-surface` (line disappears in Light theme); one global section-gap token, applied on one side only.
    - [ ] **Secrets**: Password/token generators use the CSPRNG, no fixed patterns.
+   - [ ] **Shared Layout & Tight Groups**: Sibling screens (PIN/lock/auth) share one layout component (same primary-control size/position, same secondary-action component); no flexible spacer inside a control group; conditional hints collapse to zero with a one-side gap; fixed screens fit the smallest height without scroll.
    - [ ] **Safety & Edge Cases**: No swallowed exceptions, no memory leaks, proper Light/Dark reactivity.
 
 3. **Fix & Verify (Respect Scope & Safety)**:
