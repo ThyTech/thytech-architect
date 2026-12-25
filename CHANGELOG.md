@@ -2,6 +2,12 @@
 
 All notable changes to `thytech-architect` will be documented in this file.
 
+## [1.0.4] - 2026-12-25
+
+### Added
+- `skills/thytech-ui-polish/references/flutter/`: Flutter responsive playbook (`RESPONSIVE.md`: units/tokens, fixed screens without scroll, shared sibling layout, collapsing conditional hints, widget-test + `adb wm size` sweep), drop-in `FixedScreenSplitFit` render object (`fixed_screen_split_fit.dart`) and widget-test template, proven on MyPass Vault 1.0.3 PIN screens.
+- `rules/AGENTS.md` rule 9 and `thytech-ui-polish` point Flutter projects to that playbook.
+
 ## [1.0.3] - 2026-12-25
 
 ### Added

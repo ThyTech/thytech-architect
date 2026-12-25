@@ -31,7 +31,7 @@ Use when starting a brand-new project or module where helpers, tokens, and base 
 
 4. **Scaffold Lean Core Foundation First** (inside the framework's proper core/helper folders):
    - **Theme & Colors**: Semantic Light + Dark color tokens & theme helper (never scatter raw hex in screens).
-   - **Sizes & Typography**: Spacing, radius, icon sizes, and font scale constants.
+   - **Sizes & Typography**: Spacing, radius, icon sizes, and font scale constants. Flutter: set up responsive units/tokens and shared fixed-screen layouts per `thytech-ui-polish/references/flutter/RESPONSIVE.md`.
    - **Motion / Animation**: Standard durations, easing curves, and reusable transition helper.
    - **Base UI Components**: Only what is needed now (e.g., primary button, input field, dialog/modal, loading indicator, toast/alert).
    - **Localization (i18n)**: Base translation setup + `id` / `en` (or requested locales) so zero UI strings are hardcoded.

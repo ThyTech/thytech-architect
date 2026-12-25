@@ -30,6 +30,7 @@ Use when the user wants to improve, refresh, or fix a page/modal/component's app
    - **Section Gap**: One global token for the gap between sibling cards/sections, set on one side only; related controls stay grouped with the smaller in-group step.
    - **Shared Layout**: Sibling screens of one kind (PIN/lock/auth) go through one shared layout component; same primary-control size/position and the same secondary-action component on each.
    - **Tight Groups**: No flexible spacer inside a control group; conditional hints collapse to zero, own a one-side gap and animate their size. Fixed screens never scroll: shrink secondary content first (readable floor), the primary group last.
+   - **Flutter Responsive**: For Flutter projects follow `references/flutter/RESPONSIVE.md` (units/tokens, fixed screens via `fixed_screen_split_fit.dart`, collapsing hints, widget-test template, `adb wm size` sweep).
    - **Hairlines**: Dividers/thin borders use one shared hairline token (ink color at ~12% alpha in each theme). Never a light surface grey as line color in Light theme.
    - **Glass**: Same translucent style in both themes; sticky/floating overlays get a near-opaque variant (blur may be off).
 

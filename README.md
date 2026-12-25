@@ -80,7 +80,7 @@ Cukup ketik `/thytech` di kotak chat AI, maka seluruh perintah otomatis muncul d
 | **`/thytech-new-app`**   | **Proyek Baru dari 0 (Greenfield)** | Proyek masih kosong (misal Flutter/Next.js baru). AI siapkan fondasi theme, sizes, motion, base components, & i18n dulu.               |
 | **`/thytech-feature`**   | **Tambah Fitur / Halaman Baru**     | Proyek sudah punya helper/komponen. AI scan dulu dan wajib pakai ulang 100% helper, warna, ukuran, animasi, & L10n yang ada.           |
 | **`/thytech-fix-bug`**   | **Perbaiki Bug (Root-Cause)**       | Ada error/bug. AI melacak akar masalahnya, memperbaiki semua titik terkait tanpa tambalan sementara, lalu verifikasi analyzer/test.    |
-| **`/thytech-ui-polish`** | **Perbaharui / Rapikan Tampilan**   | Kurang puas dengan tampilan UI. AI memperbaiki layout, kontras Light/Dark, & animasi sambil tetap memakai token proyek.                |
+| **`/thytech-ui-polish`** | **Perbaharui / Rapikan Tampilan**   | Kurang puas dengan tampilan UI. AI memperbaiki layout, kontras Light/Dark, & animasi sambil tetap memakai token proyek. Proyek Flutter: playbook responsif di `skills/thytech-ui-polish/references/flutter/`.                |
 | **`/thytech-audit`**     | **Audit & Bersihkan AI Slop**       | Mengecek dan membersihkan warna/pixel hardcode, teks belum di-i18n, kode duplikat, dan _dead code_.                                    |
 
 ---

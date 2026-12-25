@@ -1,0 +1,91 @@
+// ThyTech template (rename to *_test.dart): locks a shared fixed-screen layout.
+// Replace PinScreenLayout/import with the project's shared layout widget.
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:your_app/core/widgets/pin_screen_layout.dart // your shared layout';
+
+/// Kunci tata letak PIN bersama: tidak overflow di layar pendek/sedang/tablet,
+/// tombol keypad yang diperkecil tetap bisa diketuk, dan grup PIN+keypad
+/// berukuran sama walau deskripsi berbeda panjang (semua halaman PIN seragam).
+const _logoSide = 72.0;
+const _groupWidth = 280.0;
+const _footerLabel = 'Lupa PIN?';
+
+void main() {
+  Future<void> pump(
+    WidgetTester tester,
+    Size size, {
+    String description = 'Masukkan PIN untuk membuka brankas',
+    VoidCallback? onKey,
+  }) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = size;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(360, 800),
+        builder: (_, __) => MaterialApp(
+          home: Scaffold(
+            body: LayoutBuilder(
+              builder: (context, constraints) => PinScreenLayout(
+                constraints: constraints,
+                logo: const SizedBox.square(dimension: _logoSide, child: Placeholder()),
+                title: 'Brankas Terkunci',
+                titleColor: Colors.black,
+                description: description,
+                pinDisplay: const SizedBox(key: Key('dots'), height: 64, width: _groupWidth),
+                attemptsHint: const SizedBox.shrink(),
+                keypad: SizedBox(
+                  key: const Key('keypad'),
+                  width: _groupWidth,
+                  height: 320,
+                  child: Center(
+                    child: ElevatedButton(
+                      key: const Key('key1'),
+                      onPressed: onKey,
+                      child: const Text('1'),
+                    ),
+                  ),
+                ),
+                footer: const SizedBox(height: 36, child: Text(_footerLabel)),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  for (final size in const [Size(360, 640), Size(360, 800), Size(600, 960)]) {
+    testWidgets('tidak overflow di ${size.width.toInt()}x${size.height.toInt()}', (tester) async {
+      await pump(tester, size);
+      expect(tester.takeException(), isNull);
+      final keypad = tester.getRect(find.byKey(const Key('keypad')));
+      expect(keypad.bottom, lessThanOrEqualTo(size.height));
+      expect(keypad.top, greaterThanOrEqualTo(0));
+    });
+  }
+
+  testWidgets('tombol keypad yang diperkecil tetap menerima ketukan', (tester) async {
+    var taps = 0;
+    await pump(tester, const Size(360, 560), onKey: () => taps++);
+    await tester.tap(find.byKey(const Key('key1')));
+    expect(taps, 1);
+  });
+
+  testWidgets('ukuran grup PIN+keypad sama untuk deskripsi pendek & panjang', (tester) async {
+    await pump(tester, const Size(360, 800), description: 'Pendek');
+    final short = tester.getRect(find.byKey(const Key('keypad')));
+    await pump(
+      tester,
+      const Size(360, 800),
+      description: 'Deskripsi yang jauh lebih panjang sehingga turun ke beberapa baris '
+          'untuk memastikan keypad tidak ikut mengecil karena teks di atasnya.',
+    );
+    final long = tester.getRect(find.byKey(const Key('keypad')));
+    expect(long.size, short.size);
+    expect(long.bottom, short.bottom);
+  });
+}
