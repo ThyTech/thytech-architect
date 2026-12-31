@@ -430,5 +430,12 @@ Work in `~/Develop/liquid_glass` (package `thy_liquid_glass`, main library
   `xcrun simctl io <udid> recordVideo --codec=h264`, convert with ffmpeg
   (fps 12, width 280, `palettegen=max_colors=128:stats_mode=diff`,
   `paletteuse=dither=none:diff_mode=rectangle`, about 0.5–2 MB each),
-  then `status_bar clear`. Touch-only states (bubbles while held) cannot
-  be recorded: simctl cannot touch.
+  then `status_bar clear`. simctl cannot touch, but held states (hold
+  bubble) can be recorded with synthetic touches from a temporary file in
+  the example: find the control's rect by walking
+  `WidgetsBinding.instance.rootElement` for its widget type, then
+  `GestureBinding.instance.handlePointerEvent(PointerDownEvent /
+  PointerMoveEvent every 16 ms / PointerUpEvent)` with one pointer id and
+  real `timeStamp`s, plus an `IgnorePointer` finger circle (30 dp, white
+  ~28%) in the root `Overlay` so viewers see the hold
+  (`nav-hold-bubble.gif`, `controls-hold-bubble.gif`).
