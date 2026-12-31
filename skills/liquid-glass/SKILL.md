@@ -419,7 +419,7 @@ Work in `~/Develop/liquid_glass` (package `thy_liquid_glass`, main library
   only be retracted or the package discontinued).
 - Screenshots: `screenshots/*.webp` (light | dark pair per screen, 360 px
   per phone, rounded corners, listed under `screenshots:` in
-  `pubspec.yaml`, max 10) and `screenshots/animated/*.gif` (kept out of
+  `pubspec.yaml`, max 10) and `screenshots/animated/*.webp` (animated, kept out of
   the archive by `screenshots/animated/.pubignore`; README loads every
   image by absolute `raw.githubusercontent.com/.../main/...` URL so it
   works on pub.dev). To refresh them: temporarily force the scene in the
@@ -427,10 +427,12 @@ Work in `~/Develop/liquid_glass` (package `thy_liquid_glass`, main library
   control values; back up the files first and restore + `git grep` for
   the hack after), English locale, `xcrun simctl status_bar <udid>
   override --time 9:41 ...`, screenshot light and dark, record with
-  `xcrun simctl io <udid> recordVideo --codec=h264`, convert with ffmpeg
-  (fps 12, width 280, `palettegen=max_colors=128:stats_mode=diff`,
-  `paletteuse=dither=none:diff_mode=rectangle`, about 0.5–2 MB each),
-  then `status_bar clear`. simctl cannot touch, but held states (hold
+  `xcrun simctl io <udid> recordVideo --codec=h264`, extract frames with
+  ffmpeg (`fps=20,scale=480:-1:flags=lanczos`, 2x the 240 px README
+  width) and save an animated WebP with Pillow (`save_all`, 50 ms,
+  `quality` 85, 70 for busy scrolling; about 1–3.5 MB each), then
+  `status_bar clear`. Not GIF: 256 colors band the glass blur and looked
+  broken ("pecah"); an HD GIF was 28 MB. simctl cannot touch, but held states (hold
   bubble) can be recorded with synthetic touches from a temporary file in
   the example: find the control's rect by walking
   `WidgetsBinding.instance.rootElement` for its widget type, then
@@ -438,4 +440,4 @@ Work in `~/Develop/liquid_glass` (package `thy_liquid_glass`, main library
   PointerMoveEvent every 16 ms / PointerUpEvent)` with one pointer id and
   real `timeStamp`s, plus an `IgnorePointer` finger circle (30 dp, white
   ~28%) in the root `Overlay` so viewers see the hold
-  (`nav-hold-bubble.gif`, `controls-hold-bubble.gif`).
+  (`nav-hold-bubble.webp`, `controls-hold-bubble.webp`).
