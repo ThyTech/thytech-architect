@@ -18,9 +18,9 @@ description: >-
 Package name: `thy_liquid_glass` (renamed from `liquid_glass`, which on
 pub.dev belongs to an unrelated package: never add `liquid_glass` from
 pub.dev). License MIT. Published on pub.dev since 0.1.0 (2026-12-31,
-https://pub.dev/packages/thy_liquid_glass); latest version:
+<https://pub.dev/packages/thy_liquid_glass>); latest version:
 `curl -s https://pub.dev/api/packages/thy_liquid_glass | python3 -c "import sys,json; print(json.load(sys.stdin)['latest']['version'])"`.
-Repo https://github.com/ThyTech/thy_liquid_glass stays PUBLIC (user's
+Repo <https://github.com/ThyTech/thy_liquid_glass> stays PUBLIC (user's
 decision: README images load from raw GitHub URLs and pub.dev links to the
 repo; the code is in the pub.dev archive anyway). Tags `v<version>` mark
 releases.
@@ -384,6 +384,16 @@ Work in `~/Develop/liquid_glass` (package `thy_liquid_glass`, main library
 - Shader asset path inside the package is
   `packages/thy_liquid_glass/shaders/glass_lens.frag` (declared in its
   `pubspec.yaml`).
+- Flutter 3.50 deprecates `package:flutter/material.dart` (use
+  `material_ui`); pub.dev analyzes with the latest stable and took 10
+  points for it (0.1.0). Every `material.dart` import in `lib/` and `test/`
+  carries `// ignore: deprecated_member_use` on the line above; do the same
+  in new files. Do NOT move to `material_ui` yet: its `ThemeData`/`Theme`/
+  routes are separate types, so apps still on `flutter/material` (nearly
+  all) could not pass `LiquidGlassTheme` to their `MaterialApp`. To see
+  pub.dev's analysis, clone Flutter at the version the score page names
+  into the scratchpad and run `dart analyze --no-plugins .` on a copy of
+  the package without `example/`.
 - The SharedPreferences key prefix stays `liquid_glass_`
   (`GlassAppearanceController.defaultKeyPrefix`) so saved settings survive
   the rename; do not change it.
