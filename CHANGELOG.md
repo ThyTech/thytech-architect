@@ -2,6 +2,11 @@
 
 All notable changes to `thytech-architect` will be documented in this file.
 
+## [1.0.5] - 2026-12-31
+
+### Added
+- `skills/liquid-glass`: skill for the Flutter package `thy_liquid_glass` (https://pub.dev/packages/thy_liquid_glass): setup, widget cheat sheet, glass buttons through the theme, the agreed glass look, verification and release flow. Copied from the package repo (`ThyTech/thy_liquid_glass`, `.claude/skills/liquid-glass/SKILL.md`), which stays the source; copy it again here after changing it there.
+
 ## [1.0.4] - 2026-12-25
 
 ### Added
